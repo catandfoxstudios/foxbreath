@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoxBreath AI - Privacy-First AI Companion</title>
+    <meta name="description" content="Warm, intelligent AI that actually listens. No spying, no ads, no tokens. Just $5/month or free forever.">
+    <meta name="og:title" content="FoxBreath AI - Privacy-First AI Companion">
+    <meta name="og:description" content="Your AI, your rules. Local memory, zero cloud logs, MIT licensed.">
+    <meta name="og:image" content="https://d2xsxph8kpxj0f.cloudfront.net/310519663456790816/JGVQdVmD3oEmUnJMRGJZ7H/icon_c8cebdd9.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --fox-orange: #E8621A;
+            --fox-peach: #F5A623;
+            --dark-bg: #1A0A00;
+            --light-bg: #F5EDE4;
+            --text-dark: #1A0A00;
+            --text-muted: #8B6A50;
+            --border: #E8D5C4;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #F5EDE4 0%, #FFFFFF 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--dark-bg);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        header .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 14px;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+
+        header nav a:hover {
+            opacity: 1;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--fox-orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #D45A14;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 98, 26, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--fox-orange);
+            border: 2px solid var(--fox-orange);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-bg);
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 60px auto;
+            max-width: 1200px;
+            padding: 0 24px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-card .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .pricing {
+            background: var(--light-bg);
+            padding: 60px 24px;
+            margin: 60px 0;
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 48px;
+            color: var(--text-dark);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 32px 24px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--fox-orange);
+            transform: scale(1.05);
+            box-shadow: 0 12px 32px rgba(232, 98, 26, 0.15);
+        }
+
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .pricing-card .price {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--fox-orange);
+            margin: 16px 0;
+        }
+
+        .pricing-card .price span {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 24px 0;
+            text-align: left;
+        }
+
+        .pricing-card li {
+            padding: 8px 0;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-card li:before {
+            content: "✓ ";
+            color: var(--fox-orange);
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .social {
+            text-align: center;
+            padding: 48px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social h2 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--light-bg);
+            color: var(--fox-orange);
+            font-size: 24px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .social-links a:hover {
+            background: var(--fox-orange);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        footer a {
+            color: var(--fox-peach);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            header nav {
+                display: flex;
+                gap: 16px;
+            }
+
+            header nav a {
+                margin-left: 0;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            🦊 FoxBreath AI
+        </div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#social">Community</a>
+            <a href="https://github.com/catandfoxstudios/foxbreath" target="_blank">GitHub</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Warm, Intelligent AI That Actually Listens</h1>
+        <p>No spying. No ads. No tokens. Just a privacy-first companion that runs entirely on your device and remembers everything.</p>
+        <div class="cta-buttons">
+            <a href="https://github.com/catandfoxstudios/foxbreath/releases" class="btn btn-primary">Download Now</a>
+            <a href="https://github.com/catandfoxstudios/foxbreath" class="btn btn-secondary">View on GitHub</a>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="feature-card">
+            <div class="icon">🔒</div>
+            <h3>100% Private</h3>
+            <p>Your data never leaves your device. No cloud, no logs, no harvesting. You're in full control.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🧠</div>
+            <h3>Remembers Everything</h3>
+            <p>Local memory system learns from every conversation. Adjust depth, edit memories, or wipe them clean.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>Runs on local Ollama models. No API delays, no rate limits. Instant responses, every time.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">💰</div>
+            <h3>Flat Pricing</h3>
+            <p>$5/month for unlimited runs, or free forever with the open-source version. No tokens, no upsells.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📱</div>
+            <h3>Cross-Platform</h3>
+            <p>Works on Windows, macOS, Linux, iOS, and Android. One-click install on all platforms.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">🎨</div>
+            <h3>Customizable</h3>
+            <p>Choose outfits, voices, models, and memory depth. Make FoxBreath your own.</p>
+        </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+        <div class="pricing-container">
+            <h2>Simple, Honest Pricing</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Free</h3>
+                    <div class="price">$0<span>/month</span></div>
+                    <p style="color: var(--text-muted); margin-bottom: 24px;">Open-source version</p>
+                    <ul>
+                        <li>Full app features</li>
+                        <li>Local memory system</li>
+                        <li>All models included</li>
+                        <li>MIT licensed</li>
+                        <li>Community support</li>
+                    </ul>
+                    <a href="https://github.com/catandfoxstudios/foxbreath" class="btn btn-secondary">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Pro</h3>
+                    <div class="price">$5<span>/month</span></div>
+                    <p style="color: var(--text-muted); margin-bottom: 24px;">Unlimited everything</p>
+                    <ul>
+                        <li>Everything in Free</li>
+                        <li>Unlimited runs</li>
+                        <li>Priority support</li>
+                        <li>Early access to features</li>
+                        <li>Custom model support</li>
+                    </ul>
+                    <a href="https://foxbreath.ai/subscribe" class="btn btn-primary">Subscribe Now</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Business</h3>
+                    <div class="price">$10<span>/month</span></div>
+                    <p style="color: var(--text-muted); margin-bottom: 24px;">For teams</p>
+                    <ul>
+                        <li>Everything in Pro</li>
+                        <li>Team collaboration</li>
+                        <li>API access</li>
+                        <li>Dedicated support</li>
+                        <li>Custom deployment</li>
+                    </ul>
+                    <a href="https://foxbreath.ai/contact" class="btn btn-secondary">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="social" id="social">
+        <h2>Follow FoxBreath</h2>
+        <div class="social-links">
+            <a href="https://twitter.com/foxbreath" target="_blank" title="X (Twitter)">𝕏</a>
+            <a href="https://youtube.com/@foxbreath" target="_blank" title="YouTube">▶</a>
+            <a href="https://instagram.com/foxbreath" target="_blank" title="Instagram">📷</a>
+            <a href="https://tiktok.com/@foxbreath" target="_blank" title="TikTok">🎵</a>
+            <a href="https://github.com/catandfoxstudios/foxbreath" target="_blank" title="GitHub">⭐</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Built with ❤️ by <a href="https://github.com/catandfoxstudios">Cat And Fox Studios, LLC</a></p>
+        <p>© 2026 · <a href="https://github.com/catandfoxstudios/foxbreath/blob/main/LICENSE">MIT License</a> · <a href="https://github.com/catandfoxstudios/foxbreath">View Source</a></p>
+    </footer>
+</body>
+</html>
